@@ -9,12 +9,14 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "asyncio>=4.0.0",
+    "datetime>=6.0",
     "librosa>=1.0.1",
     "numpy>=2.5.5",
     "pyaudio>=0.2.14",
-    "pyserial>=3.5",
     "pyvisa>=1.16.2",
     "scipy>=1.18.1",
+    "sounddevice>=0.5.6",
+    "soundfile>=0.14.0",
 ]
 
 [project.scripts]
