@@ -1,0 +1,24 @@
+[project]
+name = "eindfeest"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Hasck", email = "hasck2000@hotmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "asyncio>=4.0.0",
+    "librosa>=1.0.1",
+    "numpy>=2.5.5",
+    "pyaudio>=0.2.14",
+    "pyserial>=3.5",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+eindfeest = "eindfeest:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
