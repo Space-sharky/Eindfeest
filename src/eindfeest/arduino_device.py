@@ -40,7 +40,7 @@ class ArduinoVISADevice:
         #This is to control the device outside of this class
         def device():
             device = rm.open_resource(
-                    "ASRL4::INSTR", read_termination="\r\n", write_termination="\n")
+                    "ASRL5::INSTR", read_termination="\r\n", write_termination="\n")
             return(device)
 
     def get_identification(self):
@@ -53,7 +53,7 @@ class ArduinoVISADevice:
         print(identification)
         return(identification)
 
-    def set_output_value(self, level, verbose = True):
+    def set_output_value(self, level, verbose = False):
         """Set the Arduino output level.
 
         Args:
@@ -65,7 +65,7 @@ class ArduinoVISADevice:
         """
         lightLEDup = self.device.query(f"OUT:CH0 {level}")
         if verbose:
-            print(f"Input Voltage = {level * (1/310):.2f} V")
+            print(f"Input Voltage = {level} V")
             print(f"Input Level = {level}")
             print("---------------------")
         return(lightLEDup)
@@ -86,10 +86,10 @@ class ArduinoVISADevice:
             tuple: Voltages of channels 1 and 2 in volts.
         """
         CH1 = float(self.device.query("MEAS:CH1?"))
-        V_CH1 = float(CH1*(1/310)) #Voltage U1
+        V_CH1 = float(CH1) #Voltage U1
 
         CH2 = float(self.device.query("MEAS:CH2?"))
-        V_CH2 = float(CH2*(1/310)) #Voltage U1
+        V_CH2 = float(CH2) #Voltage U2
 
         return(V_CH1, V_CH2)
 
